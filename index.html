@@ -1,109 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
-<link href = "stylesheet.css" rel = "stylesheet"/>
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tri Truong Resume</title>
-  <style>
-    a:visited, a:active{
-        color: white;
-    }
-  </style>
+  <title>Truong Quoc Tri | Software engineering student, cloud and automation</title>
+  <meta name="description" content="Truong Quoc Tri, software engineering student at RMIT Vietnam and data engineering intern at Bosch Vietnam. I build and automate things in the cloud.">
+  <link rel="canonical" href="https://tritruong.me/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Truong Quoc Tri">
+  <meta property="og:description" content="Software engineering student. I build and automate things in the cloud.">
+  <meta property="og:url" content="https://tritruong.me/">
+  <meta property="og:image" content="https://tritruong.me/images/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stylesheet.css">
 </head>
 
-<body style = "background-color:#2D206F; color:white" class = "center">
-  <header>
-    <h1 class = "center"><strong>Tri Truong</strong></h1>
-    <img src="../images/profile.jpg" alt="Tri Truong's Profile Picture" width="500">
-    <p><em>Welcome to my personal resume</em></p>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="enter">Hi, I'm Tri. I build and automate things in the cloud.</h1>
+        <p class="lede enter">I'm Truong Quoc Tri, a software engineering student at RMIT Vietnam in Ho Chi Minh City. Right now I'm a data engineering intern at Bosch Vietnam.</p>
+        <ul class="actions enter">
+          <li><a class="btn" href="mailto:truongquoctri287@gmail.com">Email me</a></li>
+          <li><a class="btn ghost" href="https://github.com/tqtri">See my GitHub</a></li>
+          <li><a class="btn ghost" href="https://www.linkedin.com/in/truong-quoc-tri">Find me on LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="photo portrait enter"><img src="images/portrait.jpg" width="1000" height="1250" fetchpriority="high" alt="Tri smiling in a black puffer jacket and light blue scarf, with a snow-capped mountain behind"></div>
+    </div>
   </header>
 
-  <nav>
-    <ul>
-      <li style ="color:white"><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p><em>Passionate about RMIT Vietnam FinTech Club and creating impact.</em></p>
+  <main id="main">
+    <section class="sec now" aria-labelledby="h-now">
+      <div class="wrap">
+        <h2 id="h-now">Right now</h2>
+        <p class="big">At Bosch I got a broken daily test run working again on Azure DevOps and OpenShift, rebuilt the tests for an internal app that engineers in several countries use, and helped design the data model for a global knowledge base.</p>
+        <p class="tags">Python, Playwright, Azure DevOps, GitLab CI/CD, OpenShift, Databricks</p>
+      </div>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul>
-        <li><strong>HTML, CSS, JavaScript</strong> - Core technologies for web development, used to create interactive and responsive user interfaces.</li>
-        <li><strong>Python, Java</strong> - Experienced in backend development and problem-solving using these programming languages.</li>
-        <li><strong>C, C++, PHP, R, MatLab, SQL, MongoDB, FlaskAPI, Go, Swift, Perl, Assembly, Solidity, Ruby, Rust, Delphi, Scratch, COBOL, Kotlin, Julia</strong> - Skilled in software development.</li>
-      </ul>
+    <section class="sec built" aria-labelledby="h-built">
+      <div class="wrap">
+        <h2 id="h-built">Things I've built</h2>
+
+        <article class="censera">
+          <div>
+            <h3>Censera</h3>
+            <p class="meta">Team project, since March 2026</p>
+            <p>A student club with 90+ members couldn't find anything in its own documents. Censera answers questions from them, and looking something up went from 30+ minutes to under 30 seconds.</p>
+            <p>I work on the cloud side. Uploads go to S3, then through a queue to Lambda workers running in containers. Jobs that keep failing wait in a dead-letter queue instead of blocking the rest. I'm moving the infrastructure into Terraform.</p>
+            <p class="tags">AWS (S3, SQS, Lambda, ECR), Terraform, FastAPI, Python, TypeScript</p>
+          </div>
+
+          <figure class="pipeline">
+            <svg viewBox="0 0 340 332" role="img" aria-label="Upload pipeline: a document goes into S3, then SQS, then a Lambda worker, then Pinecone. Failed jobs go from SQS to a dead-letter queue.">
+              <rect class="box" x="1" y="1" width="188" height="54" rx="8"/>
+              <text class="name" x="16" y="25">S3</text>
+              <text class="sub" x="16" y="43">document upload</text>
+              <line class="edge" x1="95" y1="55" x2="95" y2="83"/>
+              <polygon class="head" points="95,92 90,83 100,83"/>
+
+              <rect class="box" x="1" y="93" width="188" height="54" rx="8"/>
+              <text class="name" x="16" y="117">SQS</text>
+              <text class="sub" x="16" y="135">job queue</text>
+              <line class="edge" x1="95" y1="147" x2="95" y2="175"/>
+              <polygon class="head" points="95,184 90,175 100,175"/>
+
+              <rect class="box" x="1" y="185" width="188" height="54" rx="8"/>
+              <text class="name" x="16" y="209">Lambda</text>
+              <text class="sub" x="16" y="227">container from ECR</text>
+              <line class="edge" x1="95" y1="239" x2="95" y2="267"/>
+              <polygon class="head" points="95,276 90,267 100,267"/>
+
+              <rect class="box" x="1" y="277" width="188" height="54" rx="8"/>
+              <text class="name" x="16" y="301">Pinecone</text>
+              <text class="sub" x="16" y="319">searchable chunks</text>
+
+              <line class="edge dead" x1="189" y1="120" x2="231" y2="120"/>
+              <polygon class="head dead" points="240,120 231,115 231,125"/>
+              <rect class="box dead" x="241" y="93" width="98" height="54" rx="8"/>
+              <text class="name" x="253" y="117">DLQ</text>
+              <text class="sub" x="253" y="135">failed jobs</text>
+            </svg>
+          </figure>
+        </article>
+
+        <div class="pair">
+          <article class="text-only">
+            <h3>Homelab <span class="status">in progress</span></h3>
+            <p class="meta">Personal project, ongoing</p>
+            <p>A mini PC at home that I run like production. It hosts virtual machines on Proxmox, I reach it through Tailscale, and a Minecraft server runs on it for friends. Everything lives in git, and every real choice has a written reason. Next up: monitoring, then Terraform and Ansible.</p>
+            <p><a href="https://github.com/tqtri/homelab">See the repo on GitHub</a></p>
+            <p class="tags">Proxmox, Docker Compose, Tailscale</p>
+          </article>
+
+          <article class="text-only">
+            <h3>RentMate</h3>
+            <p class="meta">Team of 5, October 2025 to January 2026</p>
+            <p>A platform for managing rental properties. I wrote the requirements and architecture diagrams for the first milestone so the team agreed on the design before coding. Then I built property search, filtering and side-by-side comparison, plus dashboards for revenue, expenses and rent collection.</p>
+            <p class="tags">Java, Spring Boot, React, TypeScript</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <article>
-        <h3>Assistant to Head of Technology Department at RMIT Vietnam FinTech Club</h3>
-        <p>Organized the <strong>Hack-A-Venture 2024 Workshops</strong> for <em>100+</em> teams all over Vietnam.</p>
-      </article>
-      <article>
-        <h3>Chill guy at SEED Training Proect</h3>
-        <p>Being <strong>a chill guy</strong>.</p>
-      </article>
+    <section class="sec club" aria-labelledby="h-club">
+      <div class="photo lead-photo"><img src="images/hackathon.jpg" width="2000" height="1333" loading="lazy" alt="Organizers, mentors and winning teams of Hack-A-Venture 2025 posing together in a lecture room, holding their prize boards"></div>
+      <div class="wrap">
+        <h2 id="h-club">I led a hackathon for 358 people.</h2>
+        <div>
+          <p>Hack-A-Venture 2025 brought together students from 32 universities across Vietnam. We raised 600M+ VND in sponsorship and had 30+ experts from companies such as Google, PwC, BIDV and Techcombank.</p>
+          <p>I was President of the RMIT Vietnam FinTech Club from February 2025 to February 2026, after a stint as Head of Technology Assistant. We ran a club of 90+ members, worked with KPMG, PwC, SSI, Ninety Eight and NAB, and were named Best Academic Club of the Year among 52 student groups.</p>
+        </div>
+      </div>
     </section>
 
-    <aside>
-      <h2>GitHub Repositories</h2>
-      <a href="https://github.com/tqtri?tab=repositories" target="_blank"><strong>View my projects</strong></a>
-    </aside>
-
-    <section id="education">
-      <h2>Education</h2>
-      <table border="1">
-        <thead>
-          <tr>
-            <th>Degree</th>
-            <th>Institution</th>
-            <th>Year</th>
-            <th>Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Bachelor of Software Engineering</strong></td>
-            <td>RMIT University</td>
-            <td><em>2024-2027</em></td>
-            <td>Example Link</td>
-          </tr>
-          <tr>
-            <td><strong>High School Diploma</strong></td>
-            <td>Hihihaha High School</td>
-            <td><em>2020-2023</em></td>
-            <td>Example link 2</td>
-          </tr>
-        </tbody>
-      </table>
+    <section class="sec band" aria-labelledby="h-more">
+      <div class="wrap">
+        <h2 id="h-more">Certificates, awards and school</h2>
+        <div class="groups">
+          <div>
+            <h3>Certificates</h3>
+            <ul>
+              <li>AWS Certified Cloud Practitioner <span class="sub">October 2026</span></li>
+              <li>AWS Certified AI Practitioner <span class="sub">September 2026</span></li>
+              <li>ISC2 Certified in Cybersecurity <span class="sub">August 2024</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Awards</h3>
+            <ul>
+              <li>Top 10, Startup category, Bach Khoa Innovation 2026 <span class="sub">English pitch lead for SmartT, an IoT fuel monitoring startup</span></li>
+              <li>HCLTech Campus Award, RMIT GenAI and Cybersecurity Hackathon <span class="sub">Chosen from 165 teams</span></li>
+              <li>Champion, Emerging Leaders Project 2024 <span class="sub">AI for Sustainability</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>School</h3>
+            <ul>
+              <li>RMIT University Vietnam <span class="sub">Bachelor of Engineering (Software Engineering), Honours, since 2023. GPA 3.6/4.0</span></li>
+              <li>Le Hong Phong High School for the Gifted <span class="sub">Specialized English, 2020 to 2023</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools and languages</h3>
+            <ul>
+              <li>Python, Java, JavaScript, TypeScript</li>
+              <li>AWS, Docker, OpenShift, Terraform</li>
+              <li>Azure DevOps, GitLab CI/CD, Playwright, pytest</li>
+              <li>FastAPI, Spring Boot, Node.js, React</li>
+              <li>MongoDB, PostgreSQL</li>
+              <li>Vietnamese (native), English (IELTS 8.0)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:tri.truong@example.com"><strong>tri.truong@example.com</strong></a></p>
-      <p>Phone: <a href="tel:+1234567890"><strong>+123 456 7890</strong></a></p>
-      <video controls width="320">
-        <source src="../images/dance.MP4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-      <a href ="https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUIcmlja3JvbGw%3D">This is my most <strong>outstanding</strong> achievement.</a>
+    <section class="sec contact" aria-labelledby="h-contact">
+      <div class="wrap">
+        <h2 id="h-contact">Say hello.</h2>
+        <a class="mail" href="mailto:truongquoctri287@gmail.com">truongquoctri287@gmail.com</a>
+        <p>I'm looking for cloud and DevOps internships and junior roles. Email is the fastest way to reach me.</p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; <strong>2024 Tri Truong</strong>. <em>All Rights Reserved.</em></p>
+    <div class="wrap">
+      <p>&copy; 2026 Truong Quoc Tri. Ho Chi Minh City, Vietnam.</p>
+    </div>
   </footer>
 </body>
 
